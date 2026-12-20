@@ -1,11 +1,9 @@
-# Welcome to [Slidev](https://github.com/slidevjs/slidev)!
+# Mercurial Exhibition
 
-To start the slide show:
+Slides (in English) presenting **Mercurial**, the free distributed version control system: history, features, internals, license and community, self-hosting, integrations, and a live demo. Built with [Slidev](https://sli.dev), same visual style as the RustDoc and LangGraph exhibitions.
 
 - `npm install`
-- `npm run dev`
-- visit <http://localhost:3030>
+- `npm run dev` → <http://localhost:3030>
+- `npm run export` → PDF
 
-Edit the [slides.md](./slides.md) to see the changes.
-
-Learn more about Slidev at the [documentation](https://sli.dev/).
+Demo script: [demo/README.md](./demo/README.md) · quick setup: `demo/setup.sh`

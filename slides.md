@@ -1,662 +1,1010 @@
 ---
-# try also 'default' to start simple
 theme: seriph
-# random image from a curated Unsplash collection by Anthony
-# like them? see https://unsplash.com/collections/94734566/slidev
-background: https://cover.sli.dev
-# some information about your slides (markdown enabled)
-title: Welcome to Slidev
+colorSchema: light
+layout: lava-cover
+title: Mercurial
 info: |
-  ## Slidev Starter Template
-  Presentation slides for developers.
-
-  Learn more at [Sli.dev](https://sli.dev)
-# apply UnoCSS classes to the current slide
+  ## Mercurial Exhibition
+  A free, distributed version control system: history, features, community, integrations and a live demo.
 class: text-center
-# https://sli.dev/features/drawing
 drawings:
   persist: false
-# slide transition: https://sli.dev/guide/animations.html#slide-transitions
-transition: slide-left
-# enable Comark Syntax: https://comark.dev/syntax/markdown
-comark: true
-# duration of the presentation
-duration: 35min
+transition: soft-rise | soft-fall
+duration: 15min
 ---
 
-# Welcome to Slidev
+<img src="./components/assets/mercurial-drop.svg" class="hg-cover-logo" alt="Mercury droplet" />
 
-Presentation slides for developers
+# Mercurial
 
-<div @click="$slidev.nav.next" class="mt-12 py-1" hover:bg="white op-10">
-  Press Space for next page <carbon:arrow-right />
-</div>
+<p class="hg-cover-sub">Distributed version control, the friendly way · <code>hg</code></p>
+
+Nataly Jaya
 
 <div class="abs-br m-6 text-xl">
-  <button @click="$slidev.nav.openInEditor()" title="Open in Editor" class="slidev-icon-btn">
-    <carbon:edit />
-  </button>
-  <a href="https://github.com/slidevjs/slidev" target="_blank" class="slidev-icon-btn">
+  <a href="https://github.com/NatalyJaya/mercurial-exhibition" target="_blank" class="slidev-icon-btn">
     <carbon:logo-github />
   </a>
 </div>
 
 <!--
-The last comment block of each slide will be treated as slide notes. It will be visible and editable in Presenter Mode along with the slide. [Read more in the docs](https://sli.dev/guide/syntax.html#notes)
+Hi! Today I'm presenting Mercurial, a free distributed version control system. Its command is "hg", the chemical symbol for mercury.
 -->
 
 ---
+layout: lava-cover
 transition: fade-out
+class: h1-gradient
 ---
 
-# What is Slidev?
+<div class="toc toc-compact">
+  <div class="toc-intro">
+    <span class="toc-eyebrow">OVERVIEW</span>
+    <h1>Contents</h1>
+    <p class="toc-lead">
+      From what Mercurial is to running it on your own server, ending with a live demo.
+    </p>
+  </div>
 
-Slidev is a slides maker and presenter designed for developers, consist of the following features
+  <ol class="toc-list">
+    <li class="toc-item">
+      <span class="toc-num">01</span>
+      <div>
+        <h3>Introduction</h3>
+        <p>What Mercurial is and the problem it solves.</p>
+      </div>
+    </li>
+    <li class="toc-item">
+      <span class="toc-num">02</span>
+      <div>
+        <h3>Origin &amp; history</h3>
+        <p>From the 2005 BitKeeper crisis to today.</p>
+      </div>
+    </li>
+    <li class="toc-item">
+      <span class="toc-num">03</span>
+      <div>
+        <h3>Key features</h3>
+        <p>Distributed model, revsets, phases and extensions.</p>
+      </div>
+    </li>
+    <li class="toc-item">
+      <span class="toc-num">04</span>
+      <div>
+        <h3>Under the hood</h3>
+        <p>Languages, the revlog and the <code>.hg</code> folder.</p>
+      </div>
+    </li>
+    <li class="toc-item">
+      <span class="toc-num">05</span>
+      <div>
+        <h3>Open source &amp; community</h3>
+        <p>License, repository and how the team talks.</p>
+      </div>
+    </li>
+    <li class="toc-item">
+      <span class="toc-num">06</span>
+      <div>
+        <h3>Self-hosting &amp; current state</h3>
+        <p>Servers, forges and where it stands in 2026.</p>
+      </div>
+    </li>
+    <li class="toc-item">
+      <span class="toc-num">07</span>
+      <div>
+        <h3>Integrations</h3>
+        <p>What it plugs into, and what plugs into it.</p>
+      </div>
+    </li>
+    <li class="toc-item">
+      <span class="toc-num">08</span>
+      <div>
+        <h3>Getting started &amp; demo</h3>
+        <p>Install, configure, first commits, live.</p>
+      </div>
+    </li>
+    <li class="toc-item">
+      <span class="toc-num">09</span>
+      <div>
+        <h3>Conclusions</h3>
+        <p>Verdict, my experience and references.</p>
+      </div>
+    </li>
+  </ol>
+</div>
 
-- 📝 **Text-based** - focus on the content with Markdown, and then style them later
-- 🎨 **Themable** - themes can be shared and re-used as npm packages
-- 🧑‍💻 **Developer Friendly** - code highlighting, live coding with autocompletion
-- 🤹 **Interactive** - embed Vue components to enhance your expressions
-- 🎥 **Recording** - built-in recording and camera view
-- 📤 **Portable** - export to PDF, PPTX, PNGs, or even a hostable SPA
-- 🛠 **Hackable** - virtually anything that's possible on a webpage is possible in Slidev
-<br>
-<br>
+---
+layout: lava-cover
+transition: fade-out
+class: h1-gradient
+---
 
-Read more about [Why Slidev?](https://sli.dev/guide/why)
+<div class="hg-split">
+  <div class="hg-intro">
+    <span class="hg-eyebrow">01 · INTRODUCTION</span>
+    <h1>What is <span class="hg-mono">Mercurial</span>?</h1>
+    <p class="hg-lead">
+      A free, <strong>distributed</strong> version control system built to be
+      fast, scalable and easy to learn.
+    </p>
+  </div>
+  <div class="hg-stack">
+    <div v-click class="hg-card">
+      <span class="hg-icon"><carbon:help /></span>
+      <div>
+        <h3>What is it?</h3>
+        <p>A tool that records every change to a project as a <strong>changeset</strong>, so you can go back in time, compare versions and collaborate.</p>
+      </div>
+    </div>
+    <div v-click class="hg-card">
+      <span class="hg-icon"><carbon:network-3 /></span>
+      <div>
+        <h3>Why distributed?</h3>
+        <p>Every clone is a <strong>full copy</strong> of the history. You can commit, branch and browse offline, then sync with others.</p>
+      </div>
+    </div>
+    <div v-click class="hg-card">
+      <span class="hg-icon"><carbon:chemistry /></span>
+      <div>
+        <h3>Why <code>hg</code>?</h3>
+        <p><strong>Hg</strong> is the chemical symbol for mercury, so every command starts with <code>hg</code>: <code>hg commit</code>, <code>hg log</code>…</p>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!--
-You can have `style` tag in markdown to override the style for the current page.
-Learn more: https://sli.dev/features/slide-scope-style
+Category: version control. It sits in the same family as Git, and was born the same month.
 -->
 
-<style>
-h1 {
-  background-color: #2B90B6;
-  background-image: linear-gradient(45deg, #4EC5D4 10%, #146b8c 20%);
-  background-size: 100%;
-  -webkit-background-clip: text;
-  -moz-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  -moz-text-fill-color: transparent;
-}
-</style>
+---
+layout: lava-cover
+transition: fade-out
+class: h1-gradient
+---
+
+# Origin &amp; history
+## Born in the same month as Git
+
+---
+layout: lava-cover
+transition: soft-rise | soft-fall
+class: h1-gradient
+---
+
+<div class="hg-split hg-split-wide">
+  <div class="hg-intro">
+    <span class="hg-eyebrow">02 · ORIGIN &amp; HISTORY</span>
+    <h1>The BitKeeper crisis</h1>
+    <p class="hg-lead">
+      In April 2005 the Linux kernel lost free access to BitKeeper, its
+      proprietary VCS. Two free replacements appeared within days of each other.
+    </p>
+  </div>
+  <div class="hg-stack">
+    <div class="hg-hist-top">
+      <div v-click class="hg-card hg-stat">
+        <span class="hg-stat-k">19 Apr 2005</span>
+        <p>Mercurial is announced on the Linux kernel mailing list, about two weeks after Git.</p>
+      </div>
+      <div v-click class="hg-card hg-stat">
+        <span class="hg-stat-k hg-stat-team"><carbon:user /> Olivia Mackall</span>
+        <p>Creator and lead developer for many years. Known then as Matt Mackall.</p>
+      </div>
+    </div>
+    <div v-click class="hg-vs">
+      <div class="hg-vs-col">
+        <span class="hg-io-k">GIT</span>
+        <p>Linus Torvalds · C + shell</p>
+        <p>"Plumbing" first, porcelain later</p>
+      </div>
+      <span class="hg-vs-mid">same goal</span>
+      <div class="hg-vs-col is-hg">
+        <span class="hg-io-k">MERCURIAL</span>
+        <p>Olivia Mackall · Python + C</p>
+        <p>Simple, consistent CLI from day one</p>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!--
-Here is another comment.
+The kernel picked Git, but Mercurial grew its own large user base thanks to its easier commands.
 -->
 
 ---
-transition: slide-up
-level: 2
+layout: lava-cover
+transition: fade-out
+class: h1-gradient
 ---
 
-# Navigation
+<div class="hg-timeline">
+  <span class="hg-eyebrow">02 · ORIGIN &amp; HISTORY</span>
+  <h1>Twenty years of Mercurial</h1>
+  <div class="hg-tl">
+    <div class="hg-tl-track"><div class="hg-tl-progress" :style="{ width: Math.min($clicks, 5) / 5 * 100 + '%' }" /></div>
+    <div v-click class="hg-tl-era">
+      <span class="hg-tl-dot" />
+      <span class="hg-tl-year">2005–08</span>
+      <h3>Birth &amp; 1.0</h3>
+      <p>Released under the GPL from the first day. Version 1.0 ships in March 2008.</p>
+      <p class="hg-tl-who">Olivia Mackall · early community</p>
+    </div>
+    <div v-click class="hg-tl-era">
+      <span class="hg-tl-dot" />
+      <span class="hg-tl-year">2008–12</span>
+      <h3>Golden age</h3>
+      <p>Adopted by Mozilla, CPython, OpenJDK and many others. Bitbucket hosts Mercurial repos.</p>
+      <p class="hg-tl-who">Large open-source projects</p>
+    </div>
+    <div v-click class="hg-tl-era">
+      <span class="hg-tl-dot" />
+      <span class="hg-tl-year">2013–19</span>
+      <h3>Scaling up</h3>
+      <p>Facebook picks Mercurial for its monorepo and pushes performance work. Phases and <code>evolve</code> mature.</p>
+      <p class="hg-tl-who">Facebook · Google · core team</p>
+    </div>
+    <div v-click class="hg-tl-era">
+      <span class="hg-tl-dot" />
+      <span class="hg-tl-year">2020–22</span>
+      <h3>Git wins the market</h3>
+      <p>Bitbucket drops Mercurial (2020). Python 3 only from 6.0. Development moves to Heptapod.</p>
+      <p class="hg-tl-who">Octobus · Heptapod</p>
+    </div>
+    <div v-click class="hg-tl-era is-now">
+      <span class="hg-tl-dot" />
+      <span class="hg-tl-year">2023–now</span>
+      <h3>Lean &amp; modern</h3>
+      <p>Rust components grow, 7.x series. <code>7.2</code> adds Python 3.14; latest is <code>7.2.6</code> (Dec 2026).</p>
+      <p class="hg-tl-who">Mercurial core team</p>
+    </div>
+  </div>
+</div>
 
-Hover on the bottom-left corner to see the navigation's controls panel, [learn more](https://sli.dev/guide/ui#navigation-bar)
-
-## Keyboard Shortcuts
-
-|                                                     |                             |
-| --------------------------------------------------- | --------------------------- |
-| <kbd>right</kbd> / <kbd>space</kbd>                 | next animation or slide     |
-| <kbd>left</kbd>  / <kbd>shift</kbd><kbd>space</kbd> | previous animation or slide |
-| <kbd>up</kbd>                                       | previous slide              |
-| <kbd>down</kbd>                                     | next slide                  |
-
-<!-- https://sli.dev/guide/animations.html#click-animation -->
-<img
-  v-click
-  class="absolute -bottom-9 -left-7 w-80 opacity-50"
-  src="https://sli.dev/assets/arrow-bottom-left.svg"
-  alt=""
-/>
-<p v-after class="absolute bottom-23 left-45 opacity-30 transform -rotate-10">Here!</p>
+<!--
+Key dates: 2005 release, 2008 1.0, 2020 Bitbucket shutdown of hg support, 2022 move to Heptapod, 2026 still shipping releases.
+-->
 
 ---
-layout: two-cols
-layoutClass: gap-16
+layout: lava-cover
+transition: fade-out
+class: h1-gradient
 ---
 
-# Table of contents
+# Key features
+## What makes Mercurial stand out
 
-You can use the `Toc` component to generate a table of contents for your slides:
+---
+layout: lava-cover
+transition: soft-rise | soft-fall
+class: h1-gradient
+---
 
-```html
-<Toc minDepth="1" maxDepth="1" />
+<div class="hg-overview">
+  <span class="hg-eyebrow">03 · KEY FEATURES</span>
+  <h1>Four ideas behind Mercurial</h1>
+  <div class="hg-grid">
+    <div v-click class="hg-card hg-card-col">
+      <div class="hg-card-top"><span class="hg-icon"><carbon:network-3 /></span><span class="hg-num">01</span></div>
+      <h3>Distributed</h3>
+      <p>Full history in every clone. Work offline, sync with <code>push</code> / <code>pull</code>.</p>
+    </div>
+    <div v-click class="hg-card hg-card-col">
+      <div class="hg-card-top"><span class="hg-icon"><carbon:filter /></span><span class="hg-num">02</span></div>
+      <h3>Revsets</h3>
+      <p>A small query language to select changesets.</p>
+    </div>
+    <div v-click class="hg-card hg-card-col">
+      <div class="hg-card-top"><span class="hg-icon"><carbon:security /></span><span class="hg-num">03</span></div>
+      <h3>Safe history</h3>
+      <p><strong>Phases</strong> protect published work. <code>evolve</code> lets you rewrite drafts safely.</p>
+    </div>
+    <div v-click class="hg-card hg-card-col">
+      <div class="hg-card-top"><span class="hg-icon"><carbon:plug /></span><span class="hg-num">04</span></div>
+      <h3>Extensions</h3>
+      <p>A small core, extended in Python: <code>rebase</code>, <code>histedit</code>, <code>largefiles</code>…</p>
+    </div>
+  </div>
+</div>
+
+---
+layout: lava-cover
+transition: soft-rise | soft-fall
+class: h1-gradient
+---
+
+<div class="hg-feature">
+  <span class="hg-eyebrow">FEATURE 01 / 04</span>
+  <h1>Distributed by design</h1>
+  <p class="hg-lead hg-lead-center">
+    Commits are local and instant. Sharing is a separate, explicit step.
+  </p>
+  <div class="hg-flow">
+    <div class="hg-node">
+      <span class="hg-icon"><carbon:document /></span>
+      <h3>working dir</h3>
+      <p>Your edited files</p>
+    </div>
+    <span v-click="1" class="hg-arrow"><carbon:arrow-right /></span>
+    <div v-click="1" class="hg-node hg-node-accent">
+      <span class="hg-icon"><carbon:data-base /></span>
+      <h3>.hg/ (local)</h3>
+      <p><code>hg commit</code> · full history</p>
+    </div>
+    <span v-click="2" class="hg-arrow"><carbon:arrows-horizontal /></span>
+    <div v-click="2" class="hg-node">
+      <span class="hg-icon"><carbon:cloud /></span>
+      <h3>remote repo</h3>
+      <p><code>hg push</code> · <code>hg pull</code></p>
+    </div>
+  </div>
+  <div v-click="3" class="hg-term">
+    <span class="hg-term-prompt">$</span> hg pull --update <span class="hg-term-dim"># like git pull, but never merges by surprise</span>
+  </div>
+</div>
+
+<!--
+Note: hg pull only downloads changesets. Updating the working copy is a separate step, or --update.
+-->
+
+---
+layout: lava-cover
+transition: soft-rise | soft-fall
+class: h1-gradient
+---
+
+<div class="hg-split hg-split-code">
+  <div class="hg-intro">
+    <span class="hg-eyebrow">FEATURE 02 / 04</span>
+    <h1>Revsets &amp; templates</h1>
+    <p class="hg-lead">Ask the history questions, and choose how the answer looks.</p>
+    <div class="hg-syntax" :class="{ 'is-on': $clicks === 1 }">
+      <code class="hg-glyph">-r</code>
+      <p><strong>Revsets.</strong> Functions like <code>author()</code>, <code>date()</code>, <code>ancestors()</code>, combined with <code>and</code> / <code>or</code> / <code>::</code>.</p>
+    </div>
+    <div class="hg-syntax" :class="{ 'is-on': $clicks === 2 }">
+      <code class="hg-glyph">-T</code>
+      <p><strong>Templates.</strong> Format the output with <code>{rev}</code>, <code>{desc}</code>, <code>{phase}</code>…</p>
+    </div>
+  </div>
+  <div class="hg-code">
+
+```bash {all|1-5|7-9}
+# my drafts from the last week, not yet pushed
+$ hg log -r "author(nataly) and draft() and date('-7')"
+
+# everything between a tag and the tip
+$ hg log -r "v1.0::tip"
+
+# custom one-line output
+$ hg log -T "{rev}:{node|short} {phase} {desc|firstline}\n"
+3:a1c9e2f04b7d draft Add login form
 ```
 
-The title will be inferred from your slide content, or you can override it with `title` and `level` in your frontmatter.
+  </div>
+</div>
+
+<!--
+Revsets work in almost every command that takes -r: log, diff, update, rebase, push...
+-->
+
+---
+layout: lava-cover
+transition: soft-rise | soft-fall
+class: h1-gradient
+---
+
+<div class="hg-split hg-split-wide">
+  <div class="hg-intro">
+    <span class="hg-eyebrow">FEATURE 03 / 04</span>
+    <h1>Phases &amp; evolve</h1>
+    <p class="hg-lead">Mercurial knows which commits are safe to rewrite.</p>
+  </div>
+  <div class="hg-stack">
+    <div class="hg-phases">
+      <div v-click class="hg-phase is-secret"><span class="hg-io-k">SECRET</span><p>Never shared, not even by <code>push</code>.</p></div>
+      <div v-click class="hg-phase is-draft"><span class="hg-io-k">DRAFT</span><p>Local work. Can be amended, rebased, folded.</p></div>
+      <div v-click class="hg-phase is-public"><span class="hg-io-k">PUBLIC</span><p>Already pushed. Mercurial <strong>refuses</strong> to rewrite it.</p></div>
+    </div>
+    <div v-click class="hg-card">
+      <span class="hg-icon"><carbon:renew /></span>
+      <div>
+        <h3>Changeset evolution</h3>
+        <p>When you <code>hg amend</code>, the old commit is not lost: an <strong>obsolescence marker</strong> links old → new, and it can be shared with teammates.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--
+This is one of the strongest arguments for Mercurial: safe history rewriting is built into the model, not a convention.
+-->
+
+---
+layout: lava-cover
+transition: fade-out
+class: h1-gradient
+---
+
+<div class="hg-split hg-split-wide">
+  <div class="hg-intro">
+    <span class="hg-eyebrow">FEATURE 04 / 04</span>
+    <h1>Extensions</h1>
+    <p class="hg-lead">A small core, turned on feature by feature in <code class="hg-inline">~/.hgrc</code>.</p>
+  </div>
+  <div class="hg-stack">
+    <div v-click class="hg-term hg-term-block">
+<div class="hg-term-dim"># ~/.hgrc</div>
+<div>[extensions]</div>
+<div>rebase    =  <span class="hg-term-dim"># move changesets</span></div>
+<div>histedit  =  <span class="hg-term-dim"># interactive history editing</span></div>
+<div>shelve    =  <span class="hg-term-dim"># stash work in progress</span></div>
+<div>largefiles = <span class="hg-term-dim"># big binaries outside history</span></div>
+<div>evolve    =  <span class="hg-term-dim"># pip install hg-evolve</span></div>
+    </div>
+    <div v-click class="hg-card">
+      <span class="hg-icon"><carbon:logo-python /></span>
+      <div>
+        <h3>Write your own</h3>
+        <p>An extension is a Python module that can add commands, wrap existing ones or register hooks.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+---
+layout: lava-cover
+transition: soft-rise | soft-fall
+class: h1-gradient
+---
+
+<div class="hg-feature">
+  <span class="hg-eyebrow">04 · UNDER THE HOOD</span>
+  <h1>Written in three languages</h1>
+  <div class="hg-langs">
+    <span><carbon:logo-python /> Python · most of the code</span>
+    <span><carbon:code /> C · hot paths</span>
+    <span><carbon:tool-kit /> Rust · <code>hg-core</code> &amp; <code>rhg</code></span>
+  </div>
+  <div class="hg-io">
+    <div class="hg-io-col">
+      <span class="hg-io-k">PYTHON</span>
+      <div v-click="1" class="hg-card hg-io-item">
+        <span class="hg-icon"><carbon:terminal /></span>
+        <div>
+          <h3>Commands &amp; extensions</h3>
+          <p>CLI, protocols, hgweb. Easy to read and extend.</p>
+        </div>
+      </div>
+    </div>
+    <div class="hg-io-mid">
+      <span class="hg-arrow"><carbon:arrow-right /></span>
+      <div class="hg-node hg-node-accent hg-io-core">
+        <span class="hg-icon"><carbon:data-structured /></span>
+        <h3>revlog</h3>
+      </div>
+      <span class="hg-arrow"><carbon:arrow-left /></span>
+    </div>
+    <div class="hg-io-col">
+      <span class="hg-io-k">C + RUST</span>
+      <div v-click="2" class="hg-card hg-io-item">
+        <span class="hg-icon"><carbon:flash /></span>
+        <div>
+          <h3>Speed-critical parts</h3>
+          <p>Diffing, parsing, dirstate. <code>rhg</code> answers some commands without starting Python.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p v-click="3" class="hg-lead hg-lead-center hg-mt">
+    <strong>revlog</strong>: each file is stored as a base version plus compressed deltas, so any revision is rebuilt with few reads.
+  </p>
+</div>
+
+---
+layout: lava-cover
+transition: fade-out
+class: h1-gradient
+---
+
+<div class="hg-split hg-split-wide">
+  <div class="hg-intro">
+    <span class="hg-eyebrow">04 · UNDER THE HOOD</span>
+    <h1>Inside the <span class="hg-mono">.hg</span> folder</h1>
+    <p class="hg-lead">
+      A repository is just a folder. Three revlogs describe the whole history.
+    </p>
+  </div>
+  <div class="hg-stack">
+    <div v-click class="hg-tree">
+      <p class="hg-tree-root"><carbon:folder /> my-project/.hg/</p>
+      <p><span class="hg-tree-br">├─</span> hgrc <span class="hg-tree-note">repo config · paths</span></p>
+      <p><span class="hg-tree-br">├─</span> dirstate <span class="hg-tree-note">state of the working dir</span></p>
+      <p><span class="hg-tree-br">└─</span> store/</p>
+      <p class="is-hl"><span class="hg-tree-br">&nbsp;&nbsp;&nbsp;├─</span> 00changelog.i <span class="hg-tree-note">one entry per changeset</span></p>
+      <p class="is-hl"><span class="hg-tree-br">&nbsp;&nbsp;&nbsp;├─</span> 00manifest.i <span class="hg-tree-note">file list of each changeset</span></p>
+      <p class="is-hl"><span class="hg-tree-br">&nbsp;&nbsp;&nbsp;└─</span> data/*.i <span class="hg-tree-note">one revlog per tracked file</span></p>
+    </div>
+    <div v-click class="hg-card">
+      <span class="hg-icon"><carbon:flow /></span>
+      <div>
+        <h3>changelog → manifest → filelog</h3>
+        <p>Each changeset points to a manifest, which points to the right revision of every file. Every link is a SHA-1 hash.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+---
+layout: lava-cover
+transition: soft-rise | soft-fall
+class: h1-gradient
+---
+
+<div class="hg-split hg-split-wide">
+  <div class="hg-intro">
+    <span class="hg-eyebrow">05 · OPEN SOURCE</span>
+    <h1>Free software from day one</h1>
+    <p class="hg-lead">Copyleft license, public repository, open development.</p>
+  </div>
+  <div class="hg-stack">
+    <div v-click class="hg-card hg-license">
+      <span class="hg-icon"><carbon:certificate /></span>
+      <div>
+        <p class="hg-license-k">GPL-2.0 <span>or later</span></p>
+        <p>Use it for anything, <strong>commercial and private code included</strong>. If you distribute a modified Mercurial, or an extension that imports it, it must stay GPL-compatible.</p>
+      </div>
+    </div>
+    <div v-click class="hg-tree">
+      <p class="hg-tree-root"><carbon:data-base /> foss.heptapod.net/mercurial/mercurial-devel <span class="hg-tree-note">development</span></p>
+      <p><span class="hg-tree-br">├─</span> mercurial/ <span class="hg-tree-note">core · Python</span></p>
+      <p><span class="hg-tree-br">├─</span> hgext/ <span class="hg-tree-note">bundled extensions</span></p>
+      <p class="is-hl"><span class="hg-tree-br">├─</span> rust/ <span class="hg-tree-note">hg-core · rhg</span></p>
+      <p><span class="hg-tree-br">└─</span> tests/ <span class="hg-tree-note">.t "cram" tests</span></p>
+    </div>
+    <p v-click class="hg-note">Mirror: <code>repo.mercurial-scm.org/hg</code>, self-hosted with Mercurial itself.</p>
+  </div>
+</div>
+
+<!--
+The license applies to Mercurial itself, never to the code you version with it.
+-->
+
+---
+layout: lava-cover
+transition: fade-out
+class: h1-gradient
+---
+
+<div class="hg-feature">
+  <span class="hg-eyebrow">05 · COMMUNITY</span>
+  <h1>How the team works together</h1>
+  <div class="hg-flow hg-flow-5">
+    <div v-click="1" class="hg-node hg-node-sm">
+      <span class="hg-icon"><carbon:warning-alt /></span>
+      <h3>Issue</h3>
+      <p>Reported on Heptapod (old Bugzilla archived)</p>
+    </div>
+    <span v-click="2" class="hg-arrow"><carbon:arrow-right /></span>
+    <div v-click="2" class="hg-node hg-node-sm">
+      <span class="hg-icon"><carbon:pull-request /></span>
+      <h3>Merge request</h3>
+      <p>On Heptapod, or a patch by email</p>
+    </div>
+    <span v-click="3" class="hg-arrow"><carbon:arrow-right /></span>
+    <div v-click="3" class="hg-node hg-node-sm">
+      <span class="hg-icon"><carbon:checkmark-outline /></span>
+      <h3>CI</h3>
+      <p>The full <code>.t</code> test suite runs</p>
+    </div>
+    <span v-click="4" class="hg-arrow"><carbon:arrow-right /></span>
+    <div v-click="4" class="hg-node hg-node-sm hg-node-accent">
+      <span class="hg-icon"><carbon:user-multiple /></span>
+      <h3>Review</h3>
+      <p>Core reviewers queue it into <code>default</code> or <code>stable</code></p>
+    </div>
+  </div>
+  <div v-click="5" class="hg-channels">
+    <div>
+      <span class="hg-io-k">TALK</span>
+      <p><carbon:email /> mercurial@ · mercurial-devel@ mailing lists</p>
+      <p><carbon:chat /> IRC <code>#mercurial</code> on Libera.Chat</p>
+    </div>
+    <div>
+      <span class="hg-io-k">HISTORY</span>
+      <p><carbon:time /> patchbomb emails → Phabricator → Heptapod (2022)</p>
+      <p><carbon:calendar /> Feature releases + bugfix point releases</p>
+    </div>
+  </div>
+</div>
+
+<!--
+Heptapod is a friendly fork of GitLab that speaks Mercurial. Phabricator went read-only in 2022 and is now a static archive.
+-->
+
+---
+layout: lava-cover
+transition: fade-out
+class: h1-gradient
+---
+
+# Self-hosting &amp; current state
+## Your own server, your own rules
+
+---
+layout: lava-cover
+transition: soft-rise | soft-fall
+class: h1-gradient
+---
+
+<div class="hg-feature">
+  <span class="hg-eyebrow">06 · SELF-HOSTING</span>
+  <h1>From one command to a full forge</h1>
+  <div class="hg-stages">
+    <div v-click class="hg-card hg-stage">
+      <div class="hg-card-top"><span class="hg-icon"><carbon:laptop /></span><span class="hg-num">QUICK</span></div>
+      <div class="hg-cmds">
+        <p><span class="hg-term-prompt">$</span>hg serve</p>
+      </div>
+      <p>Built-in web server on port <code>8000</code>. Browse history and let others <code>hg clone</code>. Perfect for a LAN or a demo.</p>
+    </div>
+    <span v-click class="hg-arrow"><carbon:arrow-right /></span>
+    <div v-click class="hg-card hg-stage">
+      <div class="hg-card-top"><span class="hg-icon"><carbon:server-proxy /></span><span class="hg-num">SERVER</span></div>
+      <div class="hg-cmds">
+        <p><span class="hg-term-prompt">$</span>hgweb.wsgi</p>
+      </div>
+      <p><strong>hgweb</strong> behind nginx or Apache, plus SSH access. Ships with Mercurial.</p>
+    </div>
+    <span v-click class="hg-arrow"><carbon:arrow-right /></span>
+    <div v-click class="hg-card hg-stage hg-stage-accent">
+      <div class="hg-card-top"><span class="hg-icon"><carbon:application-web /></span><span class="hg-num">FORGE</span></div>
+      <ul class="hg-mini">
+        <li><b>Heptapod</b> GitLab fork · MRs · CI</li>
+        <li><b>SCM-Manager</b> hg + Git + SVN</li>
+        <li><b>Kallithea</b> · <b>RhodeCode</b></li>
+        <li><b>sourcehut</b> hg.sr.ht</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+---
+layout: lava-cover
+transition: fade-out
+class: h1-gradient
+---
+
+<div class="hg-split hg-split-wide">
+  <div class="hg-intro">
+    <span class="hg-eyebrow">06 · CURRENT STATE</span>
+    <h1>Still alive, in a smaller niche</h1>
+    <p class="hg-lead">
+      Git took most of the market, but Mercurial keeps shipping and inspired
+      the next generation of tools.
+    </p>
+  </div>
+  <div class="hg-stack">
+    <div class="hg-hist-top">
+      <div v-click class="hg-card hg-stat">
+        <span class="hg-stat-k">7.2.6</span>
+        <p>Latest release, Dec 2026: a security fix release. The 7.2 series started in Jan 2026.</p>
+      </div>
+      <div v-click class="hg-card hg-stat">
+        <span class="hg-stat-k hg-stat-team"><carbon:renew /> Active</span>
+        <p>Regular commits on Heptapod, Rust work and Python 3.14 support.</p>
+      </div>
+    </div>
+    <div v-click class="hg-card">
+      <span class="hg-icon"><carbon:arrow-right /></span>
+      <div>
+        <h3>Who moved away</h3>
+        <p>Python (2017), OpenJDK (2020), Bitbucket (2020), nginx (2024) and Mozilla Firefox (2025) moved to Git.</p>
+      </div>
+    </div>
+    <div v-click class="hg-card">
+      <span class="hg-icon"><carbon:idea /></span>
+      <div>
+        <h3>Its legacy</h3>
+        <p>Meta's <strong>Sapling</strong> grew out of its Mercurial fork, and Google's internal <strong>Fig</strong> builds on Mercurial. Ideas like phases and revsets live on.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!--
+Honest view: it's a niche tool today, but it's maintained, secure and still a reference for usability.
+-->
+
+---
+layout: lava-cover
+transition: soft-rise | soft-fall
+class: h1-gradient
+---
+
+<div class="hg-feature">
+  <span class="hg-eyebrow">07 · INTEGRATIONS</span>
+  <h1>Plugs in, and plugs into</h1>
+  <div class="hg-grid hg-grid-2">
+    <div v-click class="hg-card hg-card-col">
+      <div class="hg-card-top"><span class="hg-icon"><carbon:plug /></span><span class="hg-num">TOOLS MERCURIAL INTEGRATES</span></div>
+      <ul class="hg-mini">
+        <li><b>hg-git</b> push and pull to GitHub / GitLab</li>
+        <li><b>Hooks</b> run scripts on commit, push, pull</li>
+        <li><b>Merge tools</b> meld, kdiff3, Beyond Compare, vimdiff</li>
+        <li><b>Subrepos</b> embed Git or SVN repos</li>
+        <li><b>hg convert</b> import from Git, SVN, CVS, Bazaar…</li>
+      </ul>
+    </div>
+    <div v-click class="hg-card hg-card-col hg-stage-accent">
+      <div class="hg-card-top"><span class="hg-icon"><carbon:connect /></span><span class="hg-num">TOOLS THAT INTEGRATE MERCURIAL</span></div>
+      <ul class="hg-mini">
+        <li><b>TortoiseHg</b> official cross-platform GUI</li>
+        <li><b>IDEs</b> JetBrains (bundled plugin), VS Code extensions</li>
+        <li><b>CI</b> Jenkins plugin, Buildbot, Heptapod CI</li>
+        <li><b>Forges</b> Heptapod, SCM-Manager, sourcehut</li>
+        <li><b>Python API</b> <code>hglib</code> via the command server</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!--
+hg-git is the bridge that lets you use Mercurial on your machine while the team uses GitHub.
+-->
+
+---
+layout: lava-cover
+transition: fade-out
+class: h1-gradient
+---
+
+<div class="hg-feature">
+  <span class="hg-eyebrow">08 · GETTING STARTED</span>
+  <h1>Up and running in three steps</h1>
+  <div class="hg-stages hg-stages-start">
+    <div v-click class="hg-card hg-stage">
+      <div class="hg-card-top"><span class="hg-icon"><carbon:download /></span><span class="hg-num">01 · INSTALL</span></div>
+      <div class="hg-cmds">
+        <p><span class="hg-term-prompt">$</span>brew install mercurial</p>
+        <p><span class="hg-term-prompt">$</span>sudo apt install mercurial</p>
+        <p><span class="hg-term-prompt">$</span>pipx install mercurial</p>
+      </div>
+      <p>Windows: <strong>TortoiseHg</strong> installer (includes <code>hg</code>).</p>
+    </div>
+    <span v-click class="hg-arrow"><carbon:arrow-right /></span>
+    <div v-click class="hg-card hg-stage">
+      <div class="hg-card-top"><span class="hg-icon"><carbon:settings /></span><span class="hg-num">02 · CONFIGURE</span></div>
+      <div class="hg-cmds">
+        <p><span class="hg-term-dim"># ~/.hgrc</span></p>
+        <p>[ui]</p>
+        <p>username = Nataly &lt;nataly@example.com&gt;</p>
+      </div>
+      <p>Check it with <code>hg config ui.username</code> and <code>hg version</code>.</p>
+    </div>
+    <span v-click class="hg-arrow"><carbon:arrow-right /></span>
+    <div v-click class="hg-card hg-stage hg-stage-accent">
+      <div class="hg-card-top"><span class="hg-icon"><carbon:play /></span><span class="hg-num">03 · USE IT</span></div>
+      <div class="hg-cmds">
+        <p><span class="hg-term-prompt">$</span>hg init my-project</p>
+        <p><span class="hg-term-prompt">$</span>hg add</p>
+        <p><span class="hg-term-prompt">$</span>hg commit -m "First"</p>
+        <p><span class="hg-term-prompt">$</span>hg log -G</p>
+      </div>
+      <p>No staging area: <code>commit</code> takes every tracked change.</p>
+    </div>
+  </div>
+</div>
+
+---
+layout: lava-cover
+transition: soft-rise | soft-fall
+class: h1-gradient
+---
+
+<div class="hg-feature">
+  <span class="hg-eyebrow">08 · GETTING STARTED</span>
+  <h1>Coming from Git?</h1>
+  <table class="hg-table">
+    <thead><tr><th>Task</th><th>Git</th><th class="is-rd">Mercurial</th></tr></thead>
+    <tbody>
+      <tr v-click><th>Save a change</th><td><code>git add -A &amp;&amp; git commit</code></td><td class="is-rd"><code>hg commit -A</code></td></tr>
+      <tr v-click><th>Get changes</th><td><code>git fetch</code></td><td class="is-rd"><code>hg pull</code></td></tr>
+      <tr v-click><th>Switch version</th><td><code>git checkout / switch</code></td><td class="is-rd"><code>hg update</code></td></tr>
+      <tr v-click><th>Undo a commit</th><td><code>git revert</code></td><td class="is-rd"><code>hg backout</code></td></tr>
+      <tr v-click><th>Fix last commit</th><td><code>git commit --amend</code></td><td class="is-rd"><code>hg commit --amend</code></td></tr>
+      <tr v-click><th>Lightweight branch</th><td><code>git branch</code></td><td class="is-rd"><code>hg bookmark</code></td></tr>
+      <tr v-click><th>See the graph</th><td><code>git log --graph</code></td><td class="is-rd"><code>hg log -G</code></td></tr>
+    </tbody>
+  </table>
+  <p v-click class="hg-note">Careful: <code>hg branch</code> is a <strong>permanent</strong> named branch, stored in every changeset.</p>
+</div>
+
+---
+layout: lava-cover
+transition: zoom-in | zoom-out
+class: h1-gradient
+---
+
+# Hands-on
+## Live demo: a tiny team project
+
+<!--
+Demo script: demo/README.md. Run demo/setup.sh first if you want a ready-made repo.
+-->
+
+---
+layout: compile-split
+step: DEMO · 1/2
+heading: Create, commit, branch and merge
+transition: soft-rise | soft-fall
+---
+
+```bash {all|1-4|6-9|11-14|16-18}
+$ hg init recipes && cd recipes
+$ echo "# Recipes" > README.md
+$ hg add README.md
+$ hg commit -m "Start recipe book"
+
+$ hg bookmark pasta            # lightweight branch
+$ echo "Carbonara" > pasta.md
+$ hg commit -A -m "Add carbonara"
+$ hg update 0                  # back to the start
+
+$ echo "Gazpacho" > soup.md
+$ hg commit -A -m "Add gazpacho"
+$ hg merge pasta
+$ hg commit -m "Merge pasta"
+
+$ hg log -G -T "{rev} {phase} {desc} {bookmarks}\n"
+$ hg log -r "file('*.md') and draft()"
+$ hg serve                     # http://localhost:8000
+```
 
 ::right::
 
-<Toc text-sm minDepth="1" maxDepth="2" />
-
----
-layout: image-right
-image: https://cover.sli.dev
----
-
-# Code
-
-Use code snippets and get the highlighting directly, and even types hover!
-
-```ts [filename-example.ts] {all|4|6|6-7|9|all} twoslash
-// TwoSlash enables TypeScript hover information
-// and errors in markdown code blocks
-// More at https://shiki.style/packages/twoslash
-import { computed, ref } from 'vue'
-
-const count = ref(0)
-const doubled = computed(() => count.value * 2)
-
-doubled.value = 2
-```
-
-<arrow v-click="[4, 5]" x1="350" y1="310" x2="195" y2="342" color="#953" width="2" arrowSize="1" />
-
-<!-- This allow you to embed external code blocks -->
-<<< @/snippets/external.ts#snippet
-
-<!-- Footer -->
-
-[Learn more](https://sli.dev/features/line-highlighting)
-
-<!-- Inline style -->
-<style>
-.footnotes-sep {
-  @apply mt-5 opacity-10;
-}
-.footnotes {
-  @apply text-sm opacity-75;
-}
-.footnote-backref {
-  display: none;
-}
-</style>
-
-<!--
-Notes can also sync with clicks
-
-[click] This will be highlighted after the first click
-
-[click] Highlighted with `count = ref(0)`
-
-[click:3] Last click (skip two clicks)
--->
-
----
-level: 2
----
-
-# Shiki Magic Move
-
-Powered by [shiki-magic-move](https://shiki-magic-move.netlify.app/), Slidev supports animations across multiple code snippets.
-
-Add multiple code blocks and wrap them with <code>````md magic-move</code> (four backticks) to enable the magic move. For example:
-
-````md magic-move {lines: true}
-```ts {*|2|*}
-// step 1
-const author = reactive({
-  name: 'John Doe',
-  books: [
-    'Vue 2 - Advanced Guide',
-    'Vue 3 - Basic Guide',
-    'Vue 4 - The Mystery'
-  ]
-})
-```
-
-```ts {*|1-2|3-4|3-4,8}
-// step 2
-export default {
-  data() {
-    return {
-      author: {
-        name: 'John Doe',
-        books: [
-          'Vue 2 - Advanced Guide',
-          'Vue 3 - Basic Guide',
-          'Vue 4 - The Mystery'
-        ]
-      }
-    }
-  }
-}
-```
-
-```ts
-// step 3
-export default {
-  data: () => ({
-    author: {
-      name: 'John Doe',
-      books: [
-        'Vue 2 - Advanced Guide',
-        'Vue 3 - Basic Guide',
-        'Vue 4 - The Mystery'
-      ]
-    }
-  })
-}
-```
-
-Non-code blocks are ignored.
-
-```vue
-<!-- step 4 -->
-<script setup>
-const author = {
-  name: 'John Doe',
-  books: [
-    'Vue 2 - Advanced Guide',
-    'Vue 3 - Basic Guide',
-    'Vue 4 - The Mystery'
-  ]
-}
-</script>
-```
-````
-
----
-
-# Components
-
-<div grid="~ cols-2 gap-4">
-<div>
-
-You can use Vue components directly inside your slides.
-
-We have provided a few built-in components like `<Tweet/>`, `<BlueSky/>`, and `<Youtube/>` that you can use directly. And adding your custom components is also super easy.
-
-```html
-<Counter :count="10" />
-```
-
-<!-- ./components/Counter.vue -->
-<Counter :count="10" m="t-4" />
-
-Check out [the guides](https://sli.dev/builtin/components.html) for more.
-
+<div class="hg-dag">
+  <p class="hg-dag-title">hg log -G</p>
+<pre>
+@    <b>3</b> draft  Merge pasta
+|\
+o |  <b>2</b> draft  Add gazpacho
+| |
+| o  <b>1</b> draft  Add carbonara  <i>pasta</i>
+|/
+o    <b>0</b> draft  Start recipe book
+</pre>
+  <p class="hg-dag-note"><b>@</b> = working directory parent · everything is <b>draft</b> until it is pushed.</p>
 </div>
-<div>
 
-```html
-<Tweet id="1390115482657726468" />
+---
+layout: compile-split
+step: DEMO · 2/2
+heading: Share it and rewrite history safely
+transition: fade-out
+---
+
+```bash {all|1-3|5-8|10-13}
+# second terminal, while hg serve runs
+$ hg clone http://localhost:8000 ../teammate
+$ hg -R ../teammate phase -r tip   # 3: public
+
+$ echo "More salt" >> soup.md
+$ hg commit -m "Salt gazpacho"
+$ hg commit --amend -m "Add salt"  # draft: ok
+$ hg phase -r .                    # 4: draft
+
+$ hg push ../teammate              # now public
+$ hg commit --amend -m "Add salt!"
+abort: cannot amend public changesets: 9c1e5a7b20d4
+(see 'hg help phases' for details)
 ```
 
-<Tweet id="1390115482657726468" scale="0.65" />
+::right::
 
+<div class="hg-dag">
+  <p class="hg-dag-title">What to show</p>
+  <ul class="hg-mini hg-dag-list">
+    <li><b>hg serve</b> → open the web UI in the browser</li>
+    <li><b>Clone</b> from that URL, like a teammate</li>
+    <li><b>Amend</b> a draft: allowed</li>
+    <li><b>Push</b>: the changeset becomes public</li>
+    <li><b>Amend</b> again: Mercurial refuses ✋</li>
+  </ul>
+  <p class="hg-dag-note">Phases protect your team from rewritten history.</p>
 </div>
+
+---
+layout: lava-cover
+transition: fade-out
+class: h1-gradient
+---
+
+# Conclusions
+## Verdict and my experience
+
+---
+layout: lava-cover
+transition: fade-out
+class: h1-gradient
+---
+
+<div class="hg-feature">
+  <span class="hg-eyebrow">09 · CONCLUSIONS</span>
+  <h1>Verdict</h1>
+  <div class="hg-grid hg-grid-2">
+    <div v-click class="hg-card hg-card-col">
+      <div class="hg-card-top"><span class="hg-icon hg-icon-ok"><carbon:thumbs-up /></span><span class="hg-num">ADVANTAGES</span></div>
+      <p>Simple, consistent commands · safe history with phases · powerful revsets · easy to extend in Python · scales to huge monorepos · free and self-hostable.</p>
+    </div>
+    <div v-click class="hg-card hg-card-col">
+      <div class="hg-card-top"><span class="hg-icon hg-icon-ko"><carbon:thumbs-down /></span><span class="hg-num">LIMITATIONS</span></div>
+      <p>Small community next to Git · almost no public hosting (no GitHub) · fewer tutorials and integrations · some best features (evolve, topics) are extensions.</p>
+    </div>
+    <div v-click class="hg-card hg-card-col">
+      <div class="hg-card-top"><span class="hg-icon"><carbon:face-satisfied /></span><span class="hg-num">MY EXPERIENCE</span></div>
+      <p>Coming from Git, I was productive in minutes. No staging area and clear errors made it feel calmer. The hardest part was finding up-to-date docs and a place to host it.</p>
+    </div>
+    <div v-click class="hg-card hg-card-col hg-stage-accent">
+      <div class="hg-card-top"><span class="hg-icon"><carbon:recommend /></span><span class="hg-num">I'D RECOMMEND IT FOR</span></div>
+      <p>Teaching version control · teams that self-host and want safe history · existing Mercurial projects. For open source on GitHub, Git (or <strong>hg-git</strong>) is the practical choice.</p>
+    </div>
+  </div>
 </div>
 
 <!--
-Presenter note with **bold**, *italic*, and ~~striked~~ text.
-
-Also, HTML elements are valid:
-<div class="flex w-full">
-  <span style="flex-grow: 1;">Left content</span>
-  <span>Right content</span>
-</div>
+Adapt "My experience" with your own words after trying the demo.
 -->
 
 ---
-class: px-20
+layout: lava-cover
+transition: fade-out
+class: h1-gradient
 ---
 
-# Themes
-
-Slidev comes with powerful theming support. Themes can provide styles, layouts, components, or even configurations for tools. Switching between themes by just **one edit** in your frontmatter:
-
-<div grid="~ cols-2 gap-2" m="t-2">
-
-```yaml
----
-theme: default
----
-```
-
-```yaml
----
-theme: seriph
----
-```
-
-<img border="rounded" src="https://github.com/slidevjs/themes/blob/main/screenshots/theme-default/01.png?raw=true" alt="">
-
-<img border="rounded" src="https://github.com/slidevjs/themes/blob/main/screenshots/theme-seriph/01.png?raw=true" alt="">
-
-</div>
-
-Read more about [How to use a theme](https://sli.dev/guide/theme-addon#use-theme) and
-check out the [Awesome Themes Gallery](https://sli.dev/resources/theme-gallery).
-
----
-
-# Clicks Animations
-
-You can add `v-click` to elements to add a click animation.
-
-<div v-click>
-
-This shows up when you press <kbd>space</kbd> or <kbd>right</kbd>, or click outside the slide on the right.
-
-```html
-<div v-click>This shows up when you trigger a click animation.</div>
-```
-
-</div>
-
-<p v-click>
-You can also add modifiers to change the animation:
-</p>
-
-<div class="grid gap-3 mt-4 text-sm" style="grid-template-columns: repeat(3, 1fr) 1.5fr 1fr">
-  <div v-after.up class="p-3 rounded border border-primary/20 bg-primary/10">
-    <div class="font-mono text-xs opacity-60 mb-1">v-click.up</div>
-    <div>Slide from bottom</div>
+<div class="biblio">
+  <div class="biblio-intro">
+    <span class="biblio-eyebrow">REFERENCES</span>
+    <h1>Bibliography</h1>
+    <p class="biblio-lead">
+      Sources and further reading used throughout this presentation.
+    </p>
   </div>
-  <div v-click.fade-in class="p-3 rounded border border-primary/30 bg-primary/15">
-    <div class="font-mono text-xs opacity-60 mb-1">v-click.fade-in</div>
-    <div>Fade in</div>
-  </div>
-  <div v-click.fade class="p-3 rounded border border-primary/40 bg-primary/20">
-    <div class="font-mono text-xs opacity-60 mb-1">v-click.fade</div>
-    <div>Dim (0.5 opacity)</div>
-  </div>
-  <div v-click.fade.right.scale class="p-3 rounded border border-primary/50 bg-primary/25">
-    <div class="font-mono text-xs opacity-60 mb-1">v-click.fade.right.scale</div>
-    <div>Composed</div>
-  </div>
-  <div v-click.none class="p-3 rounded border border-primary/60 bg-primary/30">
-    <div class="font-mono text-xs opacity-60 mb-1">v-click.none</div>
-    <div>No transition</div>
-  </div>
-</div>
-
-<v-click>
-
-The <span v-mark.red="7"><code>v-mark</code> directive</span>
-also allows you to add
-<span v-mark.circle.orange="8">inline marks</span>
-, powered by [Rough Notation](https://roughnotation.com/):
-
-```html
-<span v-mark.underline.orange>inline markers</span>
-```
-
-</v-click>
-
-<div v-click mt-12>
-
-[Learn more](https://sli.dev/guide/animations#click-animation)
-
+  <ol class="biblio-list">
+    <li class="biblio-item">
+      <p class="biblio-cite">The Mercurial Project. <em>Mercurial SCM</em> [Official website].</p>
+      <a class="biblio-url" href="https://www.mercurial-scm.org" target="_blank" rel="noreferrer">https://www.mercurial-scm.org</a>
+    </li>
+    <li class="biblio-item">
+      <p class="biblio-cite">The Mercurial Project. <em>Release notes</em> and <em>News 2026</em>.</p>
+      <a class="biblio-url" href="https://www.mercurial-scm.org/relnotes" target="_blank" rel="noreferrer">https://www.mercurial-scm.org/relnotes</a>
+    </li>
+    <li class="biblio-item">
+      <p class="biblio-cite">The Mercurial Project. <em>mercurial-devel</em> [Heptapod repository].</p>
+      <a class="biblio-url" href="https://foss.heptapod.net/mercurial/mercurial-devel" target="_blank" rel="noreferrer">https://foss.heptapod.net/mercurial/mercurial-devel</a>
+    </li>
+    <li class="biblio-item">
+      <p class="biblio-cite">The Mercurial Project. <em>Contributing to Mercurial through Heptapod</em> [Wiki].</p>
+      <a class="biblio-url" href="https://www.mercurial-scm.org/wiki/Heptapod" target="_blank" rel="noreferrer">https://www.mercurial-scm.org/wiki/Heptapod</a>
+    </li>
+    <li class="biblio-item">
+      <p class="biblio-cite">O'Sullivan, B. (2009). <em>Mercurial: The Definitive Guide</em>. O'Reilly.</p>
+      <a class="biblio-url" href="https://book.mercurial-scm.org" target="_blank" rel="noreferrer">https://book.mercurial-scm.org</a>
+    </li>
+    <li class="biblio-item">
+      <p class="biblio-cite">Wikipedia contributors. <em>Mercurial</em>.</p>
+      <a class="biblio-url" href="https://en.wikipedia.org/wiki/Mercurial" target="_blank" rel="noreferrer">https://en.wikipedia.org/wiki/Mercurial</a>
+    </li>
+  </ol>
 </div>
 
 ---
-
-# Motions
-
-Motion animations are powered by [@vueuse/motion](https://motion.vueuse.org/), triggered by `v-motion` directive.
-
-```html
-<div
-  v-motion
-  :initial="{ x: -80 }"
-  :enter="{ x: 0 }"
-  :click-3="{ x: 80 }"
-  :leave="{ x: 1000 }"
->
-  Slidev
-</div>
-```
-
-<div class="w-60 relative">
-  <div class="relative w-40 h-40">
-    <img
-      v-motion
-      :initial="{ x: 800, y: -100, scale: 1.5, rotate: -50 }"
-      :enter="final"
-      class="absolute inset-0"
-      src="https://sli.dev/logo-square.png"
-      alt=""
-    />
-    <img
-      v-motion
-      :initial="{ y: 500, x: -100, scale: 2 }"
-      :enter="final"
-      class="absolute inset-0"
-      src="https://sli.dev/logo-circle.png"
-      alt=""
-    />
-    <img
-      v-motion
-      :initial="{ x: 600, y: 400, scale: 2, rotate: 100 }"
-      :enter="final"
-      class="absolute inset-0"
-      src="https://sli.dev/logo-triangle.png"
-      alt=""
-    />
-  </div>
-
-  <div
-    class="text-5xl absolute top-14 left-40 text-[#2B90B6] -z-1"
-    v-motion
-    :initial="{ x: -80, opacity: 0}"
-    :enter="{ x: 0, opacity: 1, transition: { delay: 2000, duration: 1000 } }">
-    Slidev
-  </div>
-</div>
-
-<!-- vue script setup scripts can be directly used in markdown, and will only affects current page -->
-<script setup lang="ts">
-const final = {
-  x: 0,
-  y: 0,
-  rotate: 0,
-  scale: 1,
-  transition: {
-    type: 'spring',
-    damping: 10,
-    stiffness: 20,
-    mass: 2
-  }
-}
-</script>
-
-<div
-  v-motion
-  :initial="{ x:35, y: 30, opacity: 0}"
-  :enter="{ y: 0, opacity: 1, transition: { delay: 3500 } }">
-
-[Learn more](https://sli.dev/guide/animations.html#motion)
-
-</div>
-
+layout: lava-cover
+transition: zoom-in | zoom-out
+class: h1-gradient
 ---
 
-# $\LaTeX$
+<img src="./components/assets/mercurial-drop.svg" class="hg-cover-logo hg-cover-logo-sm" alt="Mercury droplet" />
 
-$\LaTeX$ is supported out-of-box. Powered by [$\KaTeX$](https://katex.org/).
-
-<div h-3 />
-
-Inline $\sqrt{3x-1}+(1+x)^2$
-
-Block
-$$ {1|3|all}
-\begin{aligned}
-\nabla \cdot \vec{E} &= \frac{\rho}{\varepsilon_0} \\
-\nabla \cdot \vec{B} &= 0 \\
-\nabla \times \vec{E} &= -\frac{\partial\vec{B}}{\partial t} \\
-\nabla \times \vec{B} &= \mu_0\vec{J} + \mu_0\varepsilon_0\frac{\partial\vec{E}}{\partial t}
-\end{aligned}
-$$
-
-[Learn more](https://sli.dev/features/latex)
-
----
-
-# Diagrams
-
-You can create diagrams / graphs from textual descriptions, directly in your Markdown.
-
-<div class="grid grid-cols-4 gap-5 pt-4 -mb-6">
-
-```mermaid {scale: 0.5, alt: 'A simple sequence diagram'}
-sequenceDiagram
-    Alice->John: Hello John, how are you?
-    Note over Alice,John: A typical interaction
-```
-
-```mermaid {theme: 'neutral', scale: 0.8}
-graph TD
-B[Text] --> C{Decision}
-C -->|One| D[Result 1]
-C -->|Two| E[Result 2]
-```
-
-```mermaid
-mindmap
-  root((mindmap))
-    Origins
-      Long history
-      ::icon(fa fa-book)
-      Popularisation
-        British popular psychology author Tony Buzan
-    Research
-      On effectiveness<br/>and features
-      On Automatic creation
-        Uses
-            Creative techniques
-            Strategic planning
-            Argument mapping
-    Tools
-      Pen and paper
-      Mermaid
-```
-
-```plantuml {scale: 0.7}
-@startuml
-
-package "Some Group" {
-  HTTP - [First Component]
-  [Another Component]
-}
-
-node "Other Groups" {
-  FTP - [Second Component]
-  [First Component] --> FTP
-}
-
-cloud {
-  [Example 1]
-}
-
-database "MySql" {
-  folder "This is my folder" {
-    [Folder 3]
-  }
-  frame "Foo" {
-    [Frame 4]
-  }
-}
-
-[Another Component] --> [Example 1]
-[Example 1] --> [Folder 3]
-[Folder 3] --> [Frame 4]
-
-@enduml
-```
-
-</div>
-
-Learn more: [Mermaid Diagrams](https://sli.dev/features/mermaid) and [PlantUML Diagrams](https://sli.dev/features/plantuml)
-
----
-foo: bar
-dragPos:
-  square: 691,32,167,_,-16
----
-
-# Draggable Elements
-
-Double-click on the draggable elements to edit their positions.
-
-<br>
-
-###### Directive Usage
-
-```md
-<img v-drag="'square'" src="https://sli.dev/logo.png">
-```
-
-<br>
-
-###### Component Usage
-
-```md
-<v-drag text-3xl>
-  <div class="i-carbon:arrow-up" />
-  Use the `v-drag` component to have a draggable container!
-</v-drag>
-```
-
-<v-drag pos="663,206,261,_,-15">
-  <div text-center text-3xl border border-main rounded>
-    Double-click me!
-  </div>
-</v-drag>
-
-<img v-drag="'square'" src="https://sli.dev/logo.png">
-
-###### Draggable Arrow
-
-```md
-<v-drag-arrow two-way />
-```
-
-<v-drag-arrow pos="67,452,253,46" two-way op70 />
-
----
-src: ./pages/imported-slides.md
-hide: false
----
-
----
-
-# Monaco Editor
-
-Slidev provides built-in Monaco Editor support.
-
-Add `{monaco}` to the code block to turn it into an editor:
-
-```ts {monaco}
-import { ref } from 'vue'
-import { emptyArray } from './external'
-
-const arr = ref(emptyArray(10))
-```
-
-Use `{monaco-run}` to create an editor that can execute the code directly in the slide:
-
-```ts {monaco-run}
-import { version } from 'vue'
-import { emptyArray, sayHello } from './external'
-
-sayHello()
-console.log(`vue ${version}`)
-console.log(emptyArray<number>(10).reduce(fib => [...fib, fib.at(-1)! + fib.at(-2)!], [1, 1]))
-```
-
----
-layout: center
-class: text-center
----
-
-# Learn More
-
-[Documentation](https://sli.dev) · [GitHub](https://github.com/slidevjs/slidev) · [Showcases](https://sli.dev/resources/showcases)
-
-<PoweredBySlidev mt-10 />
+# Thank you!
+## Questions?
