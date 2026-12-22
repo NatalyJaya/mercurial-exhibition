@@ -237,7 +237,7 @@ code, pre {
 
 
 .slidev-page::after {
-  content: attr(data-slidev-no) " / 27";
+  content: attr(data-slidev-no) " / 28";
   position: absolute;
   left: 28px;
   bottom: 20px;
@@ -875,8 +875,8 @@ code, pre {
 .slidev-layout .hg-node-sm p { font-size: 10.5px; }
 .slidev-layout .hg-node code { color: var(--hg-cinnabar); font-family: 'JetBrains Mono', monospace; }
 .slidev-layout .hg-channels {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
-  max-width: 640px; margin: 22px auto 0; padding: 14px 20px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+  max-width: 860px; margin: 22px auto 0; padding: 14px 20px;
   border-top: 1px solid var(--hg-line); text-align: left;
 }
 .slidev-layout .hg-channels p {

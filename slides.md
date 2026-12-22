@@ -77,8 +77,8 @@ class: h1-gradient
     <li class="toc-item">
       <span class="toc-num">05</span>
       <div>
-        <h3>Open source &amp; community</h3>
-        <p>License, repository and how the team talks.</p>
+        <h3>FOSS license &amp; community</h3>
+        <p>Copyleft, governance and how the team works.</p>
       </div>
     </li>
     <li class="toc-item">
@@ -123,7 +123,7 @@ class: h1-gradient
     <span class="hg-eyebrow">01 · INTRODUCTION</span>
     <h1>What is <span class="hg-mono">Mercurial</span>?</h1>
     <p class="hg-lead">
-      A free, <strong>distributed</strong> version control system (DVCS) built to be
+      A free (libre), <strong>distributed</strong> version control system (DVCS) built to be
       fast, scalable and easy to learn.
     </p>
   </div>
@@ -176,8 +176,8 @@ class: h1-gradient
     <span class="hg-eyebrow">02 · ORIGIN &amp; HISTORY</span>
     <h1>The BitKeeper crisis</h1>
     <p class="hg-lead">
-      In April 2005 came the news that the free version of BitKeeper, the
-      proprietary VCS used by the Linux kernel, would end. Two free replacements appeared within days of each other.
+      The Linux kernel used BitKeeper, a proprietary VCS controlled by a single
+      company. In April 2005 it announced the end of the free-of-charge version. Two FOSS alternatives appeared that same month.
     </p>
   </div>
   <div class="hg-stack">
@@ -188,7 +188,7 @@ class: h1-gradient
       </div>
       <div v-click class="hg-card hg-stat">
         <span class="hg-stat-k hg-stat-team"><carbon:user /> Olivia Mackall</span>
-        <p>Creator and lead developer for many years. Known then as Matt Mackall.</p>
+        <p>Creator of Mercurial and project lead until 2016. Known then as Matt Mackall.</p>
       </div>
     </div>
     <div v-click class="hg-vs">
@@ -198,14 +198,14 @@ class: h1-gradient
       </div>
       <div class="hg-vs-col is-hg">
         <span class="hg-io-k">MERCURIAL</span>
-        <p>Olivia Mackall · Python + C</p>
+        <p>Olivia Mackall · Python</p>
       </div>
     </div>
   </div>
 </div>
 
 <!--
-The kernel picked Git, but Mercurial grew its own large user base thanks to its easier commands.
+The kernel picked Git, but Mercurial was adopted by other large projects.
 -->
 
 ---
@@ -223,35 +223,35 @@ class: h1-gradient
       <span class="hg-tl-dot" />
       <span class="hg-tl-year">2005–08</span>
       <h3>Birth &amp; 1.0</h3>
-      <p>Released under the GPL from the first day. Version 1.0 ships in March 2008.</p>
+      <p>First release in April 2005. Mozilla and OpenJDK start moving to it in 2007. Version 1.0 ships in March 2008.</p>
       <p class="hg-tl-who">Olivia Mackall · early community</p>
     </div>
     <div v-click class="hg-tl-era">
       <span class="hg-tl-dot" />
       <span class="hg-tl-year">2008–12</span>
-      <h3>Golden age</h3>
-      <p>Adopted by Mozilla, CPython, OpenJDK and many others. Bitbucket hosts Mercurial repos.</p>
-      <p class="hg-tl-who">Large open-source projects</p>
+      <h3>Wide adoption</h3>
+      <p>Bitbucket hosts Mercurial repos. CPython switches in 2011. Phases arrive in 2.1 (2012).</p>
+      <p class="hg-tl-who">Large FOSS projects</p>
     </div>
     <div v-click class="hg-tl-era">
       <span class="hg-tl-dot" />
       <span class="hg-tl-year">2013–19</span>
       <h3>Scaling up</h3>
-      <p>Facebook picks Mercurial for its monorepo and pushes performance work. Phases and <code>evolve</code> mature.</p>
+      <p>Facebook adopts it for its very large repository and contributes performance work. A steering committee is created in 2016.</p>
       <p class="hg-tl-who">Facebook · Google · core team</p>
     </div>
     <div v-click class="hg-tl-era">
       <span class="hg-tl-dot" />
       <span class="hg-tl-year">2020–22</span>
-      <h3>Git wins the market</h3>
-      <p>Bitbucket drops Mercurial (2020). Python 3 only from 6.2. Development moves to Heptapod.</p>
+      <h3>Git dominates</h3>
+      <p>Bitbucket drops Mercurial (2020). In 2022, code review moves to Heptapod and 6.2 is the first Python 3 only release.</p>
       <p class="hg-tl-who">Octobus · Heptapod</p>
     </div>
     <div v-click class="hg-tl-era is-now">
       <span class="hg-tl-dot" />
       <span class="hg-tl-year">2023–now</span>
-      <h3>Lean &amp; modern</h3>
-      <p>Rust components grow, 7.x series. <code>7.2</code> adds Python 3.14; latest is <code>7.2.6</code> (Dec 2026).</p>
+      <h3>Still maintained</h3>
+      <p>Optional Rust parts, 7.x series. <code>7.2</code> adds Python 3.14; latest is <code>7.2.6</code> (Dec 2026).</p>
       <p class="hg-tl-who">Mercurial core team</p>
     </div>
   </div>
@@ -293,7 +293,7 @@ class: h1-gradient
     <div v-click class="hg-card hg-card-col">
       <div class="hg-card-top"><span class="hg-icon"><carbon:security /></span><span class="hg-num">03</span></div>
       <h3>Safe history</h3>
-      <p><strong>Phases</strong> protect published work. <code>evolve</code> lets you rewrite drafts safely.</p>
+      <p><strong>Phases</strong> protect published work. The <code>evolve</code> extension tracks rewritten drafts.</p>
     </div>
     <div v-click class="hg-card hg-card-col">
       <div class="hg-card-top"><span class="hg-icon"><carbon:plug /></span><span class="hg-num">04</span></div>
@@ -313,7 +313,7 @@ class: h1-gradient
   <span class="hg-eyebrow">FEATURE 01 / 04</span>
   <h1>Distributed by design</h1>
   <p class="hg-lead hg-lead-center">
-    Commits are local and instant. Sharing is a separate, explicit step.
+    Commits are local and need no network. Sharing is a separate, explicit step.
   </p>
   <div class="hg-flow">
     <div class="hg-node">
@@ -335,7 +335,7 @@ class: h1-gradient
     </div>
   </div>
   <div v-click="3" class="hg-term">
-    <span class="hg-term-prompt">$</span> hg pull --update <span class="hg-term-dim"># like git pull, but never merges by surprise</span>
+    <span class="hg-term-prompt">$</span> hg pull --update <span class="hg-term-dim"># like git pull, but never creates a merge commit</span>
   </div>
 </div>
 
@@ -399,21 +399,21 @@ class: h1-gradient
   <div class="hg-stack">
     <div class="hg-phases">
       <div v-click class="hg-phase is-secret"><span class="hg-io-k">SECRET</span><p>Never shared, not even by <code>push</code>.</p></div>
-      <div v-click class="hg-phase is-draft"><span class="hg-io-k">DRAFT</span><p>Local work. Can be amended, rebased, folded.</p></div>
-      <div v-click class="hg-phase is-public"><span class="hg-io-k">PUBLIC</span><p>Already pushed. Mercurial <strong>refuses</strong> to rewrite it.</p></div>
+      <div v-click class="hg-phase is-draft"><span class="hg-io-k">DRAFT</span><p>Not published yet. Can still be amended or rebased.</p></div>
+      <div v-click class="hg-phase is-public"><span class="hg-io-k">PUBLIC</span><p>Already published. Mercurial <strong>refuses</strong> to rewrite it.</p></div>
     </div>
     <div v-click class="hg-card">
       <span class="hg-icon"><carbon:renew /></span>
       <div>
         <h3>Changeset evolution</h3>
-        <p>When you <code>hg amend</code>, the old commit is not lost: an <strong>obsolescence marker</strong> links old → new, and it can be shared with teammates.</p>
+        <p>With the <code>evolve</code> extension, still in development, rewriting a commit leaves an <strong>obsolescence marker</strong> that links old → new and can be shared with teammates.</p>
       </div>
     </div>
   </div>
 </div>
 
 <!--
-This is one of the strongest arguments for Mercurial: safe history rewriting is built into the model, not a convention.
+This is one of the strongest arguments for Mercurial: phases are part of the core, so published history is protected by the tool, not by a convention.
 -->
 
 ---
@@ -434,8 +434,8 @@ class: h1-gradient
 <div>[extensions]</div>
 <div>rebase    =  <span class="hg-term-dim"># move changesets</span></div>
 <div>histedit  =  <span class="hg-term-dim"># interactive history editing</span></div>
-<div>shelve    =  <span class="hg-term-dim"># stash work in progress</span></div>
-<div>largefiles = <span class="hg-term-dim"># big binaries outside history</span></div>
+<div>patchbomb =  <span class="hg-term-dim"># send changesets by email</span></div>
+<div>largefiles = <span class="hg-term-dim"># track large binary files</span></div>
 <div>evolve    =  <span class="hg-term-dim"># pip install hg-evolve</span></div>
     </div>
     <div v-click class="hg-card">
@@ -460,7 +460,7 @@ class: h1-gradient
   <div class="hg-langs">
     <span><carbon:logo-python /> Python · most of the code</span>
     <span><carbon:code /> C · hot paths</span>
-    <span><carbon:tool-kit /> Rust · <code>hg-core</code> &amp; <code>rhg</code></span>
+    <span><carbon:tool-kit /> Rust · optional, growing</span>
   </div>
   <div class="hg-io">
     <div class="hg-io-col">
@@ -475,7 +475,7 @@ class: h1-gradient
     </div>
     <div class="hg-io-mid">
       <span class="hg-arrow"><carbon:arrow-right /></span>
-      <div class="hg-node hg-node-accent hg-io-core">
+      <div v-click="2" class="hg-node hg-node-accent hg-io-core">
         <span class="hg-icon"><carbon:data-structured /></span>
         <h3>revlog</h3>
       </div>
@@ -483,16 +483,16 @@ class: h1-gradient
     </div>
     <div class="hg-io-col">
       <span class="hg-io-k">C + RUST</span>
-      <div v-click="2" class="hg-card hg-io-item">
+      <div v-click="3" class="hg-card hg-io-item">
         <span class="hg-icon"><carbon:flash /></span>
         <div>
           <h3>Speed-critical parts</h3>
-          <p>Diffing, parsing, dirstate. <code>rhg</code> answers some commands without starting Python.</p>
+          <p>Diffs and parsing in C. Optional Rust speeds up <code>status</code> and more; <code>rhg</code> is an experimental pure-Rust version.</p>
         </div>
       </div>
     </div>
   </div>
-  <p v-click="3" class="hg-lead hg-lead-center hg-mt">
+  <p v-click="4" class="hg-lead hg-lead-center hg-mt">
     <strong>revlog</strong>: each file is stored as a base version plus compressed deltas, so any revision is rebuilt with few reads.
   </p>
 </div>
@@ -508,7 +508,7 @@ class: h1-gradient
     <span class="hg-eyebrow">04 · UNDER THE HOOD</span>
     <h1>Inside the <span class="hg-mono">.hg</span> folder</h1>
     <p class="hg-lead">
-      A repository is just a folder. Three revlogs describe the whole history.
+      A repository is just a folder. Three kinds of revlog describe the whole history.
     </p>
   </div>
   <div class="hg-stack">
@@ -525,7 +525,7 @@ class: h1-gradient
       <span class="hg-icon"><carbon:flow /></span>
       <div>
         <h3>changelog → manifest → filelog</h3>
-        <p>Each changeset points to a manifest, which points to the right revision of every file. Every link is a SHA-1 hash.</p>
+        <p>Each changeset points to a manifest, which points to the right revision of every file. Revisions are identified by SHA-1 hashes.</p>
       </div>
     </div>
   </div>
@@ -539,16 +539,16 @@ class: h1-gradient
 
 <div class="hg-split hg-split-wide">
   <div class="hg-intro">
-    <span class="hg-eyebrow">05 · OPEN SOURCE</span>
-    <h1>Free software from day one</h1>
-    <p class="hg-lead">Copyleft license, public repository, open development.</p>
+    <span class="hg-eyebrow">05 · FOSS LICENSE</span>
+    <h1>Free software under the GPL</h1>
+    <p class="hg-lead">Strong copyleft, public repository, open development.</p>
   </div>
   <div class="hg-stack">
     <div v-click class="hg-card hg-license">
       <span class="hg-icon"><carbon:certificate /></span>
       <div>
-        <p class="hg-license-k">GPL-2.0 <span>or later</span></p>
-        <p>Use it for anything, <strong>commercial and private code included</strong>. If you distribute a modified Mercurial, or an extension that imports it, it must stay GPL-compatible.</p>
+        <p class="hg-license-k">GPL-2.0 <span>or later (since 2010)</span></p>
+        <p>Use it for anything, <strong>commercial and private code included</strong>. Copyleft: if you distribute a modified Mercurial or an extension, it must keep the same license and offer its source code.</p>
       </div>
     </div>
     <div v-click class="hg-tree">
@@ -556,9 +556,9 @@ class: h1-gradient
       <p><span class="hg-tree-br">├─</span> mercurial/ <span class="hg-tree-note">core · Python</span></p>
       <p><span class="hg-tree-br">├─</span> hgext/ <span class="hg-tree-note">bundled extensions</span></p>
       <p class="is-hl"><span class="hg-tree-br">├─</span> rust/ <span class="hg-tree-note">hg-core · rhg</span></p>
-      <p><span class="hg-tree-br">└─</span> tests/ <span class="hg-tree-note">.t "cram" tests</span></p>
+      <p><span class="hg-tree-br">└─</span> tests/ <span class="hg-tree-note">test suite</span></p>
     </div>
-    <p v-click class="hg-note">Mirror: <code>repo.mercurial-scm.org/hg</code>, self-hosted with Mercurial itself.</p>
+    <p v-click class="hg-note">Also at <code>repo.mercurial-scm.org/hg</code>, served by Mercurial's own web interface.</p>
   </div>
 </div>
 
@@ -579,43 +579,48 @@ class: h1-gradient
     <div v-click="1" class="hg-node hg-node-sm">
       <span class="hg-icon"><carbon:warning-alt /></span>
       <h3>Issue</h3>
-      <p>Reported on Heptapod (old Bugzilla archived)</p>
+      <p>Bug or feature request, tracked on Heptapod</p>
     </div>
     <span v-click="2" class="hg-arrow"><carbon:arrow-right /></span>
     <div v-click="2" class="hg-node hg-node-sm">
       <span class="hg-icon"><carbon:pull-request /></span>
       <h3>Merge request</h3>
-      <p>On Heptapod, or a patch by email</p>
+      <p>On Heptapod (preferred), or a patch by email</p>
     </div>
     <span v-click="3" class="hg-arrow"><carbon:arrow-right /></span>
     <div v-click="3" class="hg-node hg-node-sm">
       <span class="hg-icon"><carbon:checkmark-outline /></span>
       <h3>CI</h3>
-      <p>The full <code>.t</code> test suite runs</p>
+      <p>Automated tests must pass before merging</p>
     </div>
     <span v-click="4" class="hg-arrow"><carbon:arrow-right /></span>
     <div v-click="4" class="hg-node hg-node-sm hg-node-accent">
       <span class="hg-icon"><carbon:user-multiple /></span>
       <h3>Review</h3>
-      <p>Core reviewers queue it into <code>default</code> or <code>stable</code></p>
+      <p>Reviewers give feedback, accept it and merge it</p>
     </div>
   </div>
   <div v-click="5" class="hg-channels">
     <div>
       <span class="hg-io-k">TALK</span>
       <p><carbon:email /> mercurial@ · mercurial-devel@ mailing lists</p>
-      <p><carbon:chat /> IRC <code>#mercurial</code> on Libera.Chat</p>
+      <p><carbon:chat /> Matrix (main channel) and IRC</p>
     </div>
     <div>
-      <span class="hg-io-k">HISTORY</span>
-      <p><carbon:time /> patchbomb emails → Phabricator → Heptapod (2022)</p>
-      <p><carbon:calendar /> Feature releases + bugfix point releases</p>
+      <span class="hg-io-k">GOVERNANCE</span>
+      <p><carbon:user-multiple /> Steering committee, since 2016</p>
+      <p><carbon:certificate /> Parent nonprofit: Software Freedom Conservancy</p>
+    </div>
+    <div>
+      <span class="hg-io-k">BUSINESS MODEL</span>
+      <p><carbon:enterprise /> Octobus, a support seller: paid support and training</p>
     </div>
   </div>
 </div>
 
 <!--
-Heptapod is a friendly fork of GitLab that speaks Mercurial. Phabricator went read-only in 2022 and is now a static archive.
+Heptapod is a friendly fork of GitLab that speaks Mercurial. Before 2022 code review was done on Phabricator, now a static archive.
+Business model seen in class: Octobus is a support seller (commercial support and training).
 -->
 
 ---
@@ -642,7 +647,7 @@ class: h1-gradient
       <div class="hg-cmds">
         <p><span class="hg-term-prompt">$</span>hg serve</p>
       </div>
-      <p>Built-in web server on port <code>8000</code>. Browse history and let others <code>hg clone</code>. Perfect for a LAN or a demo.</p>
+      <p>Built-in web server on port <code>8000</code>. Browse history and let others <code>hg clone</code>. For quick sharing: it has no access control.</p>
     </div>
     <span v-click class="hg-arrow"><carbon:arrow-right /></span>
     <div v-click class="hg-card hg-stage">
@@ -676,8 +681,8 @@ class: h1-gradient
     <span class="hg-eyebrow">06 · CURRENT STATE</span>
     <h1>Still alive, in a smaller niche</h1>
     <p class="hg-lead">
-      Git took most of the market, but Mercurial keeps shipping and inspired
-      the next generation of tools.
+      Git is the dominant product, but Mercurial is still maintained and
+      newer tools have taken ideas from it.
     </p>
   </div>
   <div class="hg-stack">
@@ -688,28 +693,28 @@ class: h1-gradient
       </div>
       <div v-click class="hg-card hg-stat">
         <span class="hg-stat-k hg-stat-team"><carbon:renew /> Active</span>
-        <p>Regular commits on Heptapod, Rust work and Python 3.14 support.</p>
+        <p>New releases through 2026, Rust work and Python 3.14 support.</p>
       </div>
     </div>
     <div v-click class="hg-card">
       <span class="hg-icon"><carbon:arrow-right /></span>
       <div>
         <h3>Who moved away</h3>
-        <p>Python (2017), OpenJDK (2020), Bitbucket (2020), nginx (2024) and Mozilla Firefox (2025) moved to Git.</p>
+        <p>Python (2017), OpenJDK (2020), nginx (2024) and Firefox (2025) moved to Git. Bitbucket removed Mercurial support in 2020.</p>
       </div>
     </div>
     <div v-click class="hg-card">
       <span class="hg-icon"><carbon:idea /></span>
       <div>
         <h3>Its legacy</h3>
-        <p>Meta's <strong>Sapling</strong> started as a Mercurial extension, and Google used Mercurial as a front-end to its <strong>Piper</strong> monorepo. Ideas like phases and revsets live on.</p>
+        <p>Meta's <strong>Sapling</strong> started as a Mercurial extension, and <strong>Jujutsu</strong> took the idea of revsets from it. Google used it as a front-end to its <strong>Piper</strong> repository.</p>
       </div>
     </div>
   </div>
 </div>
 
 <!--
-Honest view: it's a niche tool today, but it's maintained, secure and still a reference for usability.
+Honest view: it's a niche tool today, but it's still maintained and gets security fixes.
 -->
 
 ---
@@ -735,7 +740,7 @@ class: h1-gradient
     <div v-click class="hg-card hg-card-col hg-stage-accent">
       <div class="hg-card-top"><span class="hg-icon"><carbon:connect /></span><span class="hg-num">TOOLS THAT INTEGRATE MERCURIAL</span></div>
       <ul class="hg-mini">
-        <li><b>TortoiseHg</b> official cross-platform GUI</li>
+        <li><b>TortoiseHg</b> graphical interface, includes <code>hg</code></li>
         <li><b>IDEs</b> JetBrains (Marketplace plugin), VS Code extensions</li>
         <li><b>CI</b> Jenkins plugin, Buildbot, Heptapod CI</li>
         <li><b>Forges</b> Heptapod, SCM-Manager, sourcehut</li>
@@ -787,7 +792,7 @@ class: h1-gradient
         <p><span class="hg-term-prompt">$</span>hg commit -m "First"</p>
         <p><span class="hg-term-prompt">$</span>hg log -G</p>
       </div>
-      <p>No staging area: <code>commit</code> takes every tracked change.</p>
+      <p>No staging area: <code>commit</code> takes every change in tracked files.</p>
     </div>
   </div>
 </div>
@@ -813,7 +818,7 @@ class: h1-gradient
       <tr v-click><th>See the graph</th><td><code>git log --graph</code></td><td class="is-rd"><code>hg log -G</code></td></tr>
     </tbody>
   </table>
-  <p v-click class="hg-note">Careful: <code>hg branch</code> is a <strong>permanent</strong> named branch, stored in every changeset.</p>
+  <p v-click class="hg-note">Careful: <code>hg branch</code> is a <strong>permanent</strong> named branch, stored in its changesets.</p>
 </div>
 
 ---
@@ -850,11 +855,11 @@ class: h1-gradient
   <div class="hg-grid hg-grid-2">
     <div v-click class="hg-card hg-card-col">
       <div class="hg-card-top"><span class="hg-icon hg-icon-ok"><carbon:thumbs-up /></span><span class="hg-num">ADVANTAGES</span></div>
-      <p>Simple, consistent commands · safe history with phases · powerful revsets · easy to extend in Python · scales to huge monorepos · free and self-hostable.</p>
+      <p>Simple, consistent commands · safe history with phases · powerful revsets · easy to extend in Python · used at very large scale (Facebook) · FOSS and self-hostable.</p>
     </div>
     <div v-click class="hg-card hg-card-col">
       <div class="hg-card-top"><span class="hg-icon hg-icon-ko"><carbon:thumbs-down /></span><span class="hg-num">LIMITATIONS</span></div>
-      <p>Small community next to Git · almost no public hosting (no GitHub) · fewer tutorials and integrations · some best features (evolve, topics) are extensions.</p>
+      <p>Smaller community than Git · few public hosting services (not GitHub or Bitbucket) · fewer integrations · <code>evolve</code> is an extension still in development.</p>
     </div>
     <div v-click class="hg-card hg-card-col">
       <div class="hg-card-top"><span class="hg-icon"><carbon:face-satisfied /></span><span class="hg-num">MY EXPERIENCE</span></div>
@@ -862,14 +867,10 @@ class: h1-gradient
     </div>
     <div v-click class="hg-card hg-card-col hg-stage-accent">
       <div class="hg-card-top"><span class="hg-icon"><carbon:recommend /></span><span class="hg-num">I'D RECOMMEND IT FOR</span></div>
-      <p>Teaching version control · teams that self-host and want safe history · existing Mercurial projects. For open source on GitHub, Git (or <strong>hg-git</strong>) is the practical choice.</p>
+      <p>Teaching version control · teams that self-host and want safe history · existing Mercurial projects. For FOSS projects on GitHub, Git (or <strong>hg-git</strong>) is the practical choice.</p>
     </div>
   </div>
 </div>
-
-<!--
-Adapt "My experience" with your own words after trying the demo.
--->
 
 ---
 layout: lava-cover
@@ -891,7 +892,7 @@ class: h1-gradient
       <a class="biblio-url" href="https://www.mercurial-scm.org" target="_blank" rel="noreferrer">https://www.mercurial-scm.org</a>
     </li>
     <li class="biblio-item">
-      <p class="biblio-cite">The Mercurial Project. <em>Release notes</em> and <em>News 2026</em>.</p>
+      <p class="biblio-cite">The Mercurial Project. <em>Release notes</em>.</p>
       <a class="biblio-url" href="https://www.mercurial-scm.org/relnotes" target="_blank" rel="noreferrer">https://www.mercurial-scm.org/relnotes</a>
     </li>
     <li class="biblio-item">
@@ -919,6 +920,10 @@ class: h1-gradient
       <a class="biblio-url" href="https://www.mercurial-scm.org/about" target="_blank" rel="noreferrer">https://www.mercurial-scm.org/about</a>
     </li>
     <li class="biblio-item">
+      <p class="biblio-cite">The Mercurial Project. <em>Community</em> and <em>Steering Committee</em>.</p>
+      <a class="biblio-url" href="https://www.mercurial-scm.org/steering-committee.html" target="_blank" rel="noreferrer">https://www.mercurial-scm.org/steering-committee.html</a>
+    </li>
+    <li class="biblio-item">
       <p class="biblio-cite">The Mercurial Project. <em>Changeset Evolution</em> [Documentation].</p>
       <a class="biblio-url" href="https://www.mercurial-scm.org/doc/evolution/" target="_blank" rel="noreferrer">https://www.mercurial-scm.org/doc/evolution/</a>
     </li>
@@ -932,6 +937,48 @@ class: h1-gradient
     </li>
   </ol>
 </div>
+
+---
+layout: lava-cover
+transition: fade-out
+class: h1-gradient
+---
+
+<div class="concl">
+  <div class="concl-intro">
+    <span class="concl-eyebrow">AI DISCLOSURE</span>
+    <h1>How I used AI</h1>
+    <p class="concl-lead">AI assistance in creating the presentation.</p>
+   
+  </div>
+  <ol class="concl-list">
+    <li v-click class="concl-item">
+      <span class="concl-num">01</span>
+      <div>
+        <h3>Create · Claude Code</h3>
+        <p>Generated the slides in Slidev and supervised the demo.</p>
+      </div>
+    </li>
+    <li v-click class="concl-item">
+      <span class="concl-num">02</span>
+      <div>
+        <h3>Understand · ChatGPT (free model)</h3>
+        <p>Explained concepts and information from the internet in simpler words.</p>
+      </div>
+    </li>
+    <li v-click class="concl-item">
+      <span class="concl-num">03</span>
+      <div>
+        <h3>My part</h3>
+        <p>Choosing the tool, making the script and notes and giving my own opinion of Mercurial.</p>
+      </div>
+    </li>
+  </ol>
+</div>
+
+<!--
+I used Claude to generate the presentation and the free version of ChatGPT to understand concepts I found on the internet. AI can make mistakes, so the sources are listed in the bibliography.
+-->
 
 ---
 layout: lava-cover
