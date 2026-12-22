@@ -13,13 +13,12 @@ transition: soft-rise | soft-fall
 duration: 15min
 ---
 
-<img src="./components/assets/mercurial-drop.svg" class="hg-cover-logo" alt="Mercury droplet" />
+<img src="./components/assets/mercurial.svg" class="hg-cover-logo" alt="Mercury droplet" />
 
 # Mercurial
 
-<p class="hg-cover-sub">Distributed version control, the friendly way · <code>hg</code></p>
 
-Nataly Jaya
+Nataly Jaya Salazar
 
 <div class="abs-br m-6 text-xl">
   <a href="https://github.com/NatalyJaya/mercurial-exhibition" target="_blank" class="slidev-icon-btn">
@@ -124,7 +123,7 @@ class: h1-gradient
     <span class="hg-eyebrow">01 · INTRODUCTION</span>
     <h1>What is <span class="hg-mono">Mercurial</span>?</h1>
     <p class="hg-lead">
-      A free, <strong>distributed</strong> version control system built to be
+      A free, <strong>distributed</strong> version control system (DVCS) built to be
       fast, scalable and easy to learn.
     </p>
   </div>
@@ -177,8 +176,8 @@ class: h1-gradient
     <span class="hg-eyebrow">02 · ORIGIN &amp; HISTORY</span>
     <h1>The BitKeeper crisis</h1>
     <p class="hg-lead">
-      In April 2005 the Linux kernel lost free access to BitKeeper, its
-      proprietary VCS. Two free replacements appeared within days of each other.
+      In April 2005 came the news that the free version of BitKeeper, the
+      proprietary VCS used by the Linux kernel, would end. Two free replacements appeared within days of each other.
     </p>
   </div>
   <div class="hg-stack">
@@ -196,13 +195,10 @@ class: h1-gradient
       <div class="hg-vs-col">
         <span class="hg-io-k">GIT</span>
         <p>Linus Torvalds · C + shell</p>
-        <p>"Plumbing" first, porcelain later</p>
       </div>
-      <span class="hg-vs-mid">same goal</span>
       <div class="hg-vs-col is-hg">
         <span class="hg-io-k">MERCURIAL</span>
         <p>Olivia Mackall · Python + C</p>
-        <p>Simple, consistent CLI from day one</p>
       </div>
     </div>
   </div>
@@ -248,7 +244,7 @@ class: h1-gradient
       <span class="hg-tl-dot" />
       <span class="hg-tl-year">2020–22</span>
       <h3>Git wins the market</h3>
-      <p>Bitbucket drops Mercurial (2020). Python 3 only from 6.0. Development moves to Heptapod.</p>
+      <p>Bitbucket drops Mercurial (2020). Python 3 only from 6.2. Development moves to Heptapod.</p>
       <p class="hg-tl-who">Octobus · Heptapod</p>
     </div>
     <div v-click class="hg-tl-era is-now">
@@ -706,7 +702,7 @@ class: h1-gradient
       <span class="hg-icon"><carbon:idea /></span>
       <div>
         <h3>Its legacy</h3>
-        <p>Meta's <strong>Sapling</strong> grew out of its Mercurial fork, and Google's internal <strong>Fig</strong> builds on Mercurial. Ideas like phases and revsets live on.</p>
+        <p>Meta's <strong>Sapling</strong> started as a Mercurial extension, and Google used Mercurial as a front-end to its <strong>Piper</strong> monorepo. Ideas like phases and revsets live on.</p>
       </div>
     </div>
   </div>
@@ -740,7 +736,7 @@ class: h1-gradient
       <div class="hg-card-top"><span class="hg-icon"><carbon:connect /></span><span class="hg-num">TOOLS THAT INTEGRATE MERCURIAL</span></div>
       <ul class="hg-mini">
         <li><b>TortoiseHg</b> official cross-platform GUI</li>
-        <li><b>IDEs</b> JetBrains (bundled plugin), VS Code extensions</li>
+        <li><b>IDEs</b> JetBrains (Marketplace plugin), VS Code extensions</li>
         <li><b>CI</b> Jenkins plugin, Buildbot, Heptapod CI</li>
         <li><b>Forges</b> Heptapod, SCM-Manager, sourcehut</li>
         <li><b>Python API</b> <code>hglib</code> via the command server</li>
@@ -962,7 +958,7 @@ transition: fade-out
 class: h1-gradient
 ---
 
-<div class="biblio">
+<div class="biblio biblio-dense">
   <div class="biblio-intro">
     <span class="biblio-eyebrow">REFERENCES</span>
     <h1>Bibliography</h1>
@@ -985,7 +981,7 @@ class: h1-gradient
     </li>
     <li class="biblio-item">
       <p class="biblio-cite">The Mercurial Project. <em>Contributing to Mercurial through Heptapod</em> [Wiki].</p>
-      <a class="biblio-url" href="https://www.mercurial-scm.org/wiki/Heptapod" target="_blank" rel="noreferrer">https://www.mercurial-scm.org/wiki/Heptapod</a>
+      <a class="biblio-url" href="https://wiki.mercurial-scm.org/Heptapod" target="_blank" rel="noreferrer">https://wiki.mercurial-scm.org/Heptapod</a>
     </li>
     <li class="biblio-item">
       <p class="biblio-cite">O'Sullivan, B. (2009). <em>Mercurial: The Definitive Guide</em>. O'Reilly.</p>
@@ -994,6 +990,26 @@ class: h1-gradient
     <li class="biblio-item">
       <p class="biblio-cite">Wikipedia contributors. <em>Mercurial</em>.</p>
       <a class="biblio-url" href="https://en.wikipedia.org/wiki/Mercurial" target="_blank" rel="noreferrer">https://en.wikipedia.org/wiki/Mercurial</a>
+    </li>
+    <li class="biblio-item">
+      <p class="biblio-cite">Wikipedia contributors. <em>BitKeeper</em>.</p>
+      <a class="biblio-url" href="https://en.wikipedia.org/wiki/BitKeeper" target="_blank" rel="noreferrer">https://en.wikipedia.org/wiki/BitKeeper</a>
+    </li>
+    <li class="biblio-item">
+      <p class="biblio-cite">The Mercurial Project. <em>About Mercurial</em> [License and languages].</p>
+      <a class="biblio-url" href="https://www.mercurial-scm.org/about" target="_blank" rel="noreferrer">https://www.mercurial-scm.org/about</a>
+    </li>
+    <li class="biblio-item">
+      <p class="biblio-cite">The Mercurial Project. <em>Changeset Evolution</em> [Documentation].</p>
+      <a class="biblio-url" href="https://www.mercurial-scm.org/doc/evolution/" target="_blank" rel="noreferrer">https://www.mercurial-scm.org/doc/evolution/</a>
+    </li>
+    <li class="biblio-item">
+      <p class="biblio-cite"><em>The Architecture of Open Source Applications</em>, vol. 1: Mercurial.</p>
+      <a class="biblio-url" href="https://www.aosabook.org/en/v1/mercurial.html" target="_blank" rel="noreferrer">https://www.aosabook.org/en/v1/mercurial.html</a>
+    </li>
+    <li class="biblio-item">
+      <p class="biblio-cite">Meta Engineering (2022). <em>Sapling: Source control that's user-friendly and scalable</em>.</p>
+      <a class="biblio-url" href="https://engineering.fb.com/2022/11/15/open-source/sapling-source-control-scalable/" target="_blank" rel="noreferrer">https://engineering.fb.com/2022/11/15/open-source/sapling-source-control-scalable/</a>
     </li>
   </ol>
 </div>
@@ -1004,7 +1020,7 @@ transition: zoom-in | zoom-out
 class: h1-gradient
 ---
 
-<img src="./components/assets/mercurial-drop.svg" class="hg-cover-logo hg-cover-logo-sm" alt="Mercury droplet" />
+<img src="./components/assets/mercurial.svg" class="hg-cover-logo hg-cover-logo-sm" alt="Mercury droplet" />
 
 # Thank you!
 ## Questions?

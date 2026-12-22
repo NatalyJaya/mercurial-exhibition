@@ -227,6 +227,10 @@ code, pre {
   word-break: break-all;
 }
 
+.slidev-layout .biblio.biblio-dense .biblio-item { padding: 5px 0; }
+.slidev-layout .biblio.biblio-dense .biblio-cite { font-size: 10.5px; }
+.slidev-layout .biblio.biblio-dense .biblio-url { margin-top: 1px; font-size: 8.5px; }
+
 .slidev-layout .biblio .biblio-url:hover {
   text-decoration: underline;
 }
