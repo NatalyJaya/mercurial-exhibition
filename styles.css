@@ -237,7 +237,7 @@ code, pre {
 
 
 .slidev-page::after {
-  content: attr(data-slidev-no) " / 29";
+  content: attr(data-slidev-no) " / 27";
   position: absolute;
   left: 28px;
   bottom: 20px;

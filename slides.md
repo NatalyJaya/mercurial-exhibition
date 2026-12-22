@@ -830,87 +830,6 @@ Demo script: demo/README.md. Run demo/setup.sh first if you want a ready-made re
 -->
 
 ---
-layout: compile-split
-step: DEMO · 1/2
-heading: Create, commit, branch and merge
-transition: soft-rise | soft-fall
----
-
-```bash {all|1-4|6-9|11-14|16-18}
-$ hg init recipes && cd recipes
-$ echo "# Recipes" > README.md
-$ hg add README.md
-$ hg commit -m "Start recipe book"
-
-$ hg bookmark pasta            # lightweight branch
-$ echo "Carbonara" > pasta.md
-$ hg commit -A -m "Add carbonara"
-$ hg update 0                  # back to the start
-
-$ echo "Gazpacho" > soup.md
-$ hg commit -A -m "Add gazpacho"
-$ hg merge pasta
-$ hg commit -m "Merge pasta"
-
-$ hg log -G -T "{rev} {phase} {desc} {bookmarks}\n"
-$ hg log -r "file('*.md') and draft()"
-$ hg serve                     # http://localhost:8000
-```
-
-::right::
-
-<div class="hg-dag">
-  <p class="hg-dag-title">hg log -G</p>
-<pre>
-@    <b>3</b> draft  Merge pasta
-|\
-o |  <b>2</b> draft  Add gazpacho
-| |
-| o  <b>1</b> draft  Add carbonara  <i>pasta</i>
-|/
-o    <b>0</b> draft  Start recipe book
-</pre>
-  <p class="hg-dag-note"><b>@</b> = working directory parent · everything is <b>draft</b> until it is pushed.</p>
-</div>
-
----
-layout: compile-split
-step: DEMO · 2/2
-heading: Share it and rewrite history safely
-transition: fade-out
----
-
-```bash {all|1-3|5-8|10-13}
-# second terminal, while hg serve runs
-$ hg clone http://localhost:8000 ../teammate
-$ hg -R ../teammate phase -r tip   # 3: public
-
-$ echo "More salt" >> soup.md
-$ hg commit -m "Salt gazpacho"
-$ hg commit --amend -m "Add salt"  # draft: ok
-$ hg phase -r .                    # 4: draft
-
-$ hg push ../teammate              # now public
-$ hg commit --amend -m "Add salt!"
-abort: cannot amend public changesets: 9c1e5a7b20d4
-(see 'hg help phases' for details)
-```
-
-::right::
-
-<div class="hg-dag">
-  <p class="hg-dag-title">What to show</p>
-  <ul class="hg-mini hg-dag-list">
-    <li><b>hg serve</b> → open the web UI in the browser</li>
-    <li><b>Clone</b> from that URL, like a teammate</li>
-    <li><b>Amend</b> a draft: allowed</li>
-    <li><b>Push</b>: the changeset becomes public</li>
-    <li><b>Amend</b> again: Mercurial refuses ✋</li>
-  </ul>
-  <p class="hg-dag-note">Phases protect your team from rewritten history.</p>
-</div>
-
----
 layout: lava-cover
 transition: fade-out
 class: h1-gradient
@@ -939,7 +858,7 @@ class: h1-gradient
     </div>
     <div v-click class="hg-card hg-card-col">
       <div class="hg-card-top"><span class="hg-icon"><carbon:face-satisfied /></span><span class="hg-num">MY EXPERIENCE</span></div>
-      <p>Coming from Git, I was productive in minutes. No staging area and clear errors made it feel calmer. The hardest part was finding up-to-date docs and a place to host it.</p>
+      <p>Personally, I hadn't heard about Mercurial before because I was already comfortable using Git. However, it seems like a good alternative, with only a few differences compared to Git. I chose it because it caught my attention and I wanted to learn more about it.</p>
     </div>
     <div v-click class="hg-card hg-card-col hg-stage-accent">
       <div class="hg-card-top"><span class="hg-icon"><carbon:recommend /></span><span class="hg-num">I'D RECOMMEND IT FOR</span></div>
